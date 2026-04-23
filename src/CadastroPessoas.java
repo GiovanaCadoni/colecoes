@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
@@ -20,13 +21,10 @@ public class CadastroPessoas {
             System.out.print("Digite o sexo (M/F): ");
             String sexo = scanner.nextLine().toUpperCase();
 
-            // Armazenamento no formato "nome-sexo"
-            String pessoa = nome + "-" + sexo;
-
             if (sexo.equals("M")) {
-                masculino.add(pessoa);
+                masculino.add(nome);
             } else if (sexo.equals("F")) {
-                feminino.add(pessoa);
+                feminino.add(nome);
             } else {
                 System.out.println("Sexo inválido!");
             }
@@ -36,25 +34,26 @@ public class CadastroPessoas {
 
         } while (continuar.equals("S"));
 
-        // Juntando os dados em String
+        // 🔥 Ordenando as listas
+        Collections.sort(masculino);
+        Collections.sort(feminino);
+
+        // Convertendo para array com split
         String dadosMasculinos = String.join(",", masculino);
         String dadosFemininos = String.join(",", feminino);
 
-        // Usando split para transformar em arrays
         String[] arrayMasculino = dadosMasculinos.split(",");
         String[] arrayFeminino = dadosFemininos.split(",");
 
         // Exibindo resultados
-        System.out.println("\n--- Masculino ---");
-        for (String m : arrayMasculino) {
-            String[] partes = m.split("-");
-            System.out.println("Nome: " + partes[0] + " | Sexo: " + partes[1]);
+        System.out.println("\n--- Masculino (Ordenado) ---");
+        for (String nome : arrayMasculino) {
+            System.out.println(nome);
         }
 
-        System.out.println("\n--- Feminino ---");
-        for (String f : arrayFeminino) {
-            String[] partes = f.split("-");
-            System.out.println("Nome: " + partes[0] + " | Sexo: " + partes[1]);
+        System.out.println("\n--- Feminino (Ordenado) ---");
+        for (String nome : arrayFeminino) {
+            System.out.println(nome);
         }
 
         scanner.close();
